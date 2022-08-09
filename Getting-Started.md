@@ -1,5 +1,12 @@
 When you first open a world with the Ironsworn system, you will be prompted to make a few choices.
-This allows you to mix and match the Ironsworn and Starforged materials, but if you only know one ruleset, it's best to choose all one flavor to begin with.
 
-![First-start dialog](https://user-images.githubusercontent.com/39902/183656963-9801f107-7878-4216-bc3a-0e1ecd088cb3.jpg)
+- Choose a default sheet for your characters. This is the primary setting for which system you're using.
+- If you like, you can choose to use the other system's moves and oracles. Most people will want the default setting, which is to match the character sheet.
+- Decide whether you'd like to go through the Setting Truths step. This is optional, but recommended.
 
+Once you're done, hit save.
+
+### Next Steps
+
+- [[Getting Started: Ironsworn]]
+- [[Getting Started: Starforged]]
