@@ -16,9 +16,9 @@ Only top-level items will be shown for moves, but oracles will import the entire
 
 ## Using Hooks
 
-This method is more useful for modules, and involves intercepting the `ironswornOracles` hook.
+This method is more useful for modules, and involves handling the `ironswornOracles` hook.
 The type of object in the tree is shown in [`customoracles.ts`](https://github.com/ben/foundry-ironsworn/blob/main/src/module/features/customoracles.ts).
-Here's a simple hook that adds more rows to the "Background Assets" oracle:
+Here's a simple hook that adds more rows to the "Background Assets" oracle (when using the Starforged oracle set):
 
 ```js
 Hooks.on('ironswornOracles', (root) => {
@@ -26,9 +26,14 @@ Hooks.on('ironswornOracles', (root) => {
 })
 ```
 
+Another example, which renames "Oracle 14: Elf Names" to "XYZ" (when using the Ironsworn oracle set):
+
+```js
+Hooks.on('ironswornOracles', x => x.children[4].children[1].displayName = 'XYZ')
+```
+
+Currently, in order to customize moves and oracles in this way, you'll need to manually run a script macro, or create a module that runs this code on the `ready` hook. It's not super accessible to GMs or players.
+
 There is also an `ironswornMoves` hook, which passes the final tree before display.
 See [`custommoves.ts`](https://github.com/ben/foundry-ironsworn/blob/main/src/module/features/custommoves.ts) for the structure of those objects.
-
-**Custom moves** can be added in similar ways.
-They must be placed in an item folder called "Custom Moves" (translated), and regardless of the structure inside, they will show up in a "Custom Moves" section of the move sheet.
 
