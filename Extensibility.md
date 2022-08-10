@@ -32,8 +32,16 @@ Another example, which renames "Oracle 14: Elf Names" to "XYZ" (when using the I
 Hooks.on('ironswornOracles', x => x.children[4].children[1].displayName = 'XYZ')
 ```
 
-Currently, in order to customize moves and oracles in this way, you'll need to manually run a script macro, or create a module that runs this code on the `ready` hook. It's not super accessible to GMs or players.
-
 There is also an `ironswornMoves` hook, which passes the final tree before display.
 See [`custommoves.ts`](https://github.com/ben/foundry-ironsworn/blob/main/src/module/features/custommoves.ts) for the structure of those objects.
+
+#### Installing Hooks
+
+In order to install these hooks as a GM or player, do this:
+
+1. Write a macro called "Ironsworn Startup", change its type to "script", and add a `Hooks.on(...)` invocation like above
+2. Change that macro's permissions so that all players have at least "Limited" rights
+3. Reload your browser window to make sure the macro is invoked.
+
+[[https://user-images.githubusercontent.com/39902/183958018-8cc3ba34-9bcb-49d7-a7a9-ae23e9573fa7.jpg|width=550px]]
 
