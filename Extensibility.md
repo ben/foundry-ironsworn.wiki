@@ -32,6 +32,19 @@ Another example, which renames "Oracle 14: Elf Names" to "XYZ" (when using the I
 Hooks.on('ironswornOracles', x => x.children[4].children[1].displayName = 'XYZ')
 ```
 
+Here is a helper you can use to search the tree for an oracle by name, instead of navigating by array indexes.
+
+```js
+function findOracleByName(node, searchName) {
+  if (node.displayName === searchName) return node
+
+  for (const child of node.children) {
+    const childResult = findOracleByName(child, searchName)
+    if (childResult) return childResult
+  }
+}
+```
+
 There is also an `ironswornMoves` hook, which passes the final tree before display.
 See [`custommoves.ts`](https://github.com/ben/foundry-ironsworn/blob/main/src/module/features/custommoves.ts) for the structure of those objects.
 
