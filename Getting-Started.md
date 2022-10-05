@@ -10,3 +10,5 @@ Once you're done, hit save.
 
 - [[Getting Started: Ironsworn]]
 - [[Getting Started: Starforged]]
+- Watch [this video](https://www.youtube.com/watch?v=9wIYUn4Et5o) from Ironhome:  
+  [![Youtube tour by Ironhome](https://img.youtube.com/vi/9wIYUn4Et5o/0.jpg)](https://www.youtube.com/watch?v=9wIYUn4Et5o)
