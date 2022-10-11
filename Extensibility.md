@@ -22,7 +22,7 @@ Here's a simple hook that adds more rows to the "Background Assets" oracle (when
 
 ```js
 Hooks.on('ironswornOracles', (root) => {
-  root.children[0].children[0].tables.push(game.tables.get('MSjHr7AahxxJXAqe'))
+  root.children[0].children[0].tables.push(() => game.tables.get('MSjHr7AahxxJXAqe'))
 })
 ```
 
