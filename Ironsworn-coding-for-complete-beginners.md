@@ -22,7 +22,7 @@ Find the directory you just made with GitHub Desktop.
 
 When doing development, it's best to keep a separate Foundry world.
 Start up Foundry, make sure you've got the latest Ironsworn system, and create/open a fresh Ironsworn world to work in.
-Then make sure you "log out" from the Foundry app; we'll be using a web browser for the rest.
+Then make sure you "log out" from the Foundry app (but leave it running); we'll be using a web browser for the rest.
 
 ## Launch the development server
 
@@ -46,4 +46,25 @@ Now open up a browser window, and visit http://localhost:8080. You should see th
 
 ## Make a change
 
-(TODO)
+Back in VS Code, hit ctrl-p (cmd-p on mac) to open the file-finder, type in "ironsworn.less" (no quotes) and hit enter.
+This will open up the file containing the styles for the Ironsworn theme, which is probably active in your open browser tab.
+Find the line that says this:
+
+```less
+.palettize(ironsworn-color, #000000, #ffffff, #ff6600, #ff0000);
+```
+
+…and change the "#ffffff" to say "#ffff00".
+Save the file (ctrl-s or cmd-s), and switch back to your browser window.
+You should find that the colors have changed, and if you open a character sheet now, it is unreadably yellow.
+
+If all of this works as described, congratulations!
+You've got a working development environment!
+For further reading, here are some of the technologies we're using:
+
+- [Typescript](https://www.typescriptlang.org/)
+- [Vue](https://vuejs.org/)
+- [LESS](https://lesscss.org/)
+- [Foundry API](https://foundryvtt.com/api/)
+
+And if you have questions, we're usually in the [Foundry discord](https://discord.gg/8bRuZwK) in `#foundry-vtt`.
