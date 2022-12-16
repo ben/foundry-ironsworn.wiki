@@ -58,6 +58,8 @@ Find the line that says this:
 Save the file (ctrl-s or cmd-s), and switch back to your browser window.
 You should find that the colors have changed, and if you open a character sheet now, it is unreadably yellow.
 
+## Next steps
+
 If all of this works as described, congratulations!
 You've got a working development environment!
 For further reading, here are some of the technologies we're using:
