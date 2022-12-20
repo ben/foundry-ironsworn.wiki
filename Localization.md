@@ -205,3 +205,106 @@ Here are some examples that show the data layout:
 }
 ```
 
+### Setting Truths (`starforged-truths.db`)
+
+These are custom-type Journal Entry Pages with structured data.
+Look for pages of type `truth`, and look at the text therein:
+
+```json
+{
+  "name": "Artificial Intelligence",
+  "flags": {
+    "foundry-ironsworn": {
+      "dfid": "Starforged/Setting_Truths/Artificial_Intelligence"
+    }
+  },
+  "_id": "3UNZSRCUMSFeeoER",
+  "pages": [
+    {
+      "type": "truth",
+      "name": "We no longer have access to advanced computer systems. Instead, we must rely on the seers we call Adepts.",
+      "system": {
+        "Floor": 1,
+        "Ceiling": 33,
+        "dfid": "Starforged/Setting_Truths/Artificial_Intelligence/1-33",
+        "Result": "We no longer have access to advanced computer systems. Instead, we must rely on the seers we call Adepts.",
+        "Roll template": {
+          "Description": "Our computers are limited to simple digital systems and the most basic machine intelligence. This is because: ${{Starforged/Setting_Truths/Artificial_Intelligence/1-33/Subtable}}.\n\nThe Adepts serve in place of those advanced systems. They utilize mind-altering drugs to see the universe as a dazzling lattice of data, identifying trends and predicting outcomes with uncanny accuracy. But to gain this insight they sacrifice much of themselves."
+        },
+        "Subtable": [
+          {
+            "Floor": 1,
+            "Ceiling": 33,
+            "dfid": "Starforged/Setting_Truths/Artificial_Intelligence/1-33/Subtable/1-33",
+            "Result": "The energies of the Forge corrupt advanced systems"
+          },
+          {
+            "Floor": 34,
+            "Ceiling": 67,
+            "dfid": "Starforged/Setting_Truths/Artificial_Intelligence/1-33/Subtable/34-67",
+            "Result": "AI was outlawed in the aftermath of the machine wars"
+          },
+          {
+            "Floor": 68,
+            "Ceiling": 100,
+            "dfid": "Starforged/Setting_Truths/Artificial_Intelligence/1-33/Subtable/68-100",
+            "Result": "We have lost the knowledge to create and maintain AI"
+          }
+        ],
+        "Description": "Our computers are limited to simple digital systems and the most basic machine intelligence. This is because: ______.\n\nThe Adepts serve in place of those advanced systems. They utilize mind-altering drugs to see the universe as a dazzling lattice of data, identifying trends and predicting outcomes with uncanny accuracy. But to gain this insight they sacrifice much of themselves.",
+        "Quest Starter": "An Adept is tormented by a dire future they have seen for the inhabitants of the Forge. What does this vision show?",
+        "Quest": "An Adept is tormented by a dire future they have seen for the inhabitants of the Forge. What does this vision show?"
+      },
+      "_id": "IW76rCCXAyOYsP4v",
+      "title": { "show": true, "level": 1 },
+      "image": {},
+      "text": { "format": 1 },
+      "video": { "controls": true, "volume": 0.5 },
+      "src": null,
+      "sort": 0,
+      "ownership": { "default": -1 },
+      "flags": {}
+    },
+    // ...
+    {
+      "name": "Character Inspiration",
+      "text": {
+        "markdown": "If you are accompanied by machine intelligence, you might have a companion such as a COMBAT BOT, PROTOCOL BOT, SURVEY BOT, or UTILITY BOT. If your ship has an AI, you might have the OVERSEER module. If AI in your campaign is rare or unavailable, these units will operate using very basic machine intelligence. If AI is common and advanced, they may have their own sentient personalities.",
+        "format": 2,
+        "content": "<p>If you are accompanied by machine intelligence, you might have a companion such as a COMBAT BOT, PROTOCOL BOT, SURVEY BOT, or UTILITY BOT. If your ship has an AI, you might have the OVERSEER module. If AI in your campaign is rare or unavailable, these units will operate using very basic machine intelligence. If AI is common and advanced, they may have their own sentient personalities.</p>"
+      },
+      "flags": {
+        "foundry-ironsworn": {
+          "assets": [
+            "Starforged/Assets/Companion/Combat_Bot",
+            "Starforged/Assets/Companion/Protocol_Bot",
+            "Starforged/Assets/Companion/Survey_Bot",
+            "Starforged/Assets/Companion/Utility_Bot",
+            "Starforged/Assets/Module/Overseer"
+          ]
+        }
+      },
+      "_id": "vGDdiV3HPVFJhBoa",
+      "type": "text",
+      "title": { "show": true, "level": 1 },
+      "image": {},
+      "video": { "controls": true, "volume": 0.5 },
+      "src": null,
+      "system": {},
+      "sort": 0,
+      "ownership": { "default": -1 }
+    }
+  ],
+  "folder": null,
+  "sort": 0,
+  "ownership": { "default": 0, "a8u59CvdJFmbk4At": 3 },
+  "_stats": {
+    "systemId": "foundry-ironsworn",
+    "systemVersion": "1.20.5",
+    "coreVersion": "10.291",
+    "createdTime": 1671553750421,
+    "modifiedTime": 1671553750427,
+    "lastModifiedBy": "a8u59CvdJFmbk4At"
+  }
+}
+```
