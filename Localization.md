@@ -7,6 +7,9 @@ The original English text of the system is spread out between Foundry-localizabl
 Much of the UI text is translated using Foundry's built-in system.
 The original English text is located in [`en.json`](https://github.com/ben/foundry-ironsworn/blob/main/system/lang/en.json), and other localizations are also located in that directory.
 
+Four tour content, this goes through a bit more of a pipeline; manual input should go into a YAML file (which supports Markdown syntax), and is then pulled into the Foundry JSON files by running [`tour-i18n.js`](https://github.com/ben/foundry-ironsworn/blob/main/script/tour-i18n.js).
+Take a look at [`welcome-tour.yml`](https://github.com/ben/foundry-ironsworn/blob/main/src/module/features/tours/welcome-tour.yml) to see how that's done.
+
 If you're looking to extend an existing translation, you can modify one of those files in place.
 If you've got a new language to introduce, there's a bit of code to modify; see [#175](https://github.com/ben/foundry-ironsworn/pull/175) for an example of how that's accomplished.
 
