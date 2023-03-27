@@ -1,6 +1,4 @@
-Moves and oracles can be customized in two ways.
-Both of these methods rely on using the Starforged-style move/oracle sheets, which is turned on by default for the Starforged system, but is not for Ironsworn.
-If you'd like to use these with the Ironsworn data, enable the **"New Ironsworn move-sheet UI"** beta switch in the system settings.
+Moves have two ways to customize them, and oracles provide three.
 
 ## Using Folders
 
@@ -16,13 +14,18 @@ Only top-level items will be shown for moves, but oracles will import the entire
 
 ## Using Hooks
 
+> **Note** 
+> This method is a bit brittle.
+> Prefer the registration method below if at all possible.
+
 This method is more useful for modules, and involves handling the `ironswornOracles` hook.
 The type of object in the tree is shown in [`customoracles.ts`](https://github.com/ben/foundry-ironsworn/blob/main/src/module/features/customoracles.ts).
 Here's a simple hook that adds more rows to the "Background Assets" oracle (when using the Starforged oracle set):
 
 ```js
+const extraAssetsTableUuid = await game.tables.get('MSjHr7AahxxJXAqe').uuid
 Hooks.on('ironswornOracles', (root) => {
-  root.children[0].children[0].tables.push(() => game.tables.get('MSjHr7AahxxJXAqe'))
+	root.children[0].children[0].tables.push(extraAssetsTableUuid)
 })
 ```
 
@@ -36,19 +39,19 @@ Here is a helper you can use to search the tree for an oracle by name, instead o
 
 ```js
 function findOracleByName(node, searchName) {
-  if (node.displayName === searchName) return node
+	if (node.displayName === searchName) return node
 
-  for (const child of node.children) {
-    const childResult = findOracleByName(child, searchName)
-    if (childResult) return childResult
-  }
+	for (const child of node.children) {
+		const childResult = findOracleByName(child, searchName)
+		if (childResult) return childResult
+	}
 }
 ```
 
 There is also an `ironswornMoves` hook, which passes the final tree before display.
 See [`custommoves.ts`](https://github.com/ben/foundry-ironsworn/blob/main/src/module/features/custommoves.ts) for the structure of those objects.
 
-#### Installing Hooks
+### Installing Hooks
 
 In order to install these hooks as a GM or player, do this:
 
@@ -58,3 +61,21 @@ In order to install these hooks as a GM or player, do this:
 
 [[https://user-images.githubusercontent.com/39902/183958018-8cc3ba34-9bcb-49d7-a7a9-ae23e9573fa7.jpg|width=550px]]
 
+## Using registration
+
+Another way of customizing oracles, starting with 1.21.0, is custom registration.
+The oracle tree is computed on startup, and can be fetched using `CONFIG.IRONSWORN.getOracleTree('ironsworn')` (or `'starforged'`).
+If you do this in a `ready` hook, you can take that tree, modify it, and send it to `CONFIG.IRONSWORN.registerOracleTree` to update the base tree of oracles that's used in every oracle tool in the game.
+Here's a sample hook body:
+
+```js
+Hooks.on('ready', async () => {
+	const ironswornOracles = CONFIG.IRONSWORN.getOracleTree('ironsworn')
+	ironswornOracles.children[0].children.push({
+		displayName: 'Philosophy',
+		tables: ['uuid-of-philosophy-table'],
+		children: []
+	})
+	CONFIG.IRONSWORN.registerOracleTree('ironsworn', ironswornOracles)
+})
+```
