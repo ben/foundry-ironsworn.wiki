@@ -1,16 +1,20 @@
-Moves have two ways to customize them, and oracles provide three.
+Moves have two ways to customize them, and oracles provide three. Assets only provide one.
 
 ## Using Folders
 
-The system will look for an item folder called "Custom Moves" and a roll-table folder named "Custom Oracles" (these names may be localized; check the [`lang` folder](https://github.com/ben/foundry-ironsworn/tree/main/system/lang) for your language, and search the file for "Custom Oracles").
+The system will look for folders using localized names;  check the [`lang` folder](https://github.com/ben/foundry-ironsworn/tree/main/system/lang) for your language, and search the file for "Custom Oracles".
+In English, these names are:
 
-If either of these folders are found, the system will include its contents in the moves and/or oracles area of the sheet:
+* "Custom Oracles" in the Roll Tables tab
+* "Custom Moves" and "Custom Assets" in the Items tab
+
+If any of these folders are found, the system will include its contents in the moves/oracles/assets area of the sheet:
 
 [[https://user-images.githubusercontent.com/39902/183667671-485170fa-c6ab-4639-9a6a-40be29bb926a.jpg|width=450px]]
 &nbsp;
 [[https://user-images.githubusercontent.com/39902/183667679-be6038ee-1fe7-4d6e-a726-c8950a9435ad.jpg|width=450px]]
 
-Only top-level items will be shown for moves, but oracles will import the entire tree.
+Only top-level items will be shown for moves and assets, but oracles will import the entire tree.
 
 ## Using Hooks
 
