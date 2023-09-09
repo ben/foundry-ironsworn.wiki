@@ -73,7 +73,7 @@ The `ironswornOracleTreesReady` hook will fire when the default tree is ready, a
 Here's a sample hook body:
 
 ```js
-Hooks.on('ironswornOracleTreesReady', async () => {
+Hooks.on('ironswornOracleTreesReady', () => {
 	const ironswornOracles = CONFIG.IRONSWORN.getOracleTree('ironsworn')
 	ironswornOracles.children[0].children.push({
 		displayName: 'Philosophy',
@@ -83,3 +83,8 @@ Hooks.on('ironswornOracleTreesReady', async () => {
 	CONFIG.IRONSWORN.registerOracleTree('ironsworn', ironswornOracles)
 })
 ```
+
+One thing to note is that Foundry's hooks are synchronous – they won't `await` your callback function.
+That means that if your callback is using promises, Foundry might fire off another one while you're `await`ing or `then`ing, and the results could be unexpected.
+Your best bet right now is to do all your asynchronous processing before the hook is called, perhaps on an `init` or `ready` hook, and only do synchronous code inside the callback body.
+(If this ends up being a problem for you, leave us an issue, and we can see about doing an async hooks method.)
