@@ -68,19 +68,19 @@ In order to install these hooks as a GM or player, do this:
 ## Using registration
 
 Another way of customizing oracles, starting with 1.21.0, is custom registration.
-The oracle tree is computed on startup, and can be fetched using `CONFIG.IRONSWORN.getOracleTree('ironsworn')` (or `'starforged'`).
+The oracle tree is computed on startup, and can be fetched using `CONFIG.IRONSWORN.getOracleTree('classic')` (other options are `'delve'`, `'starforged'`, and `'sundered_isles'`).
 The `ironswornOracleTreesReady` hook will fire when the default tree is ready, and you can fetch that tree, modify it, and send it to `CONFIG.IRONSWORN.registerOracleTree` to update the base tree of oracles that's used in every oracle tool in the game.
 Here's a sample hook body:
 
 ```js
 Hooks.on('ironswornOracleTreesReady', () => {
-	const ironswornOracles = CONFIG.IRONSWORN.getOracleTree('ironsworn')
+	const ironswornOracles = CONFIG.IRONSWORN.getOracleTree('classic')
 	ironswornOracles.children[0].children.push({
 		displayName: 'Philosophy',
 		tables: ['uuid-of-philosophy-table'],
 		children: []
 	})
-	CONFIG.IRONSWORN.registerOracleTree('ironsworn', ironswornOracles)
+	CONFIG.IRONSWORN.registerOracleTree('classic', ironswornOracles)
 })
 ```
 
