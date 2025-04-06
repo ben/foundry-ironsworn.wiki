@@ -22,7 +22,7 @@ See the Babele project for information on how to create a module.
 
 Here are some examples that show the data layout:
 
-### Assets (`assets.db` and `starforged-assets.db`)
+### Assets ([source](https://github.com/ben/foundry-ironsworn/tree/main/json-packs/assets))
 
 * `name` is the asset's title
 * `data.requirement` is a hint for when this asset comes into play
@@ -72,7 +72,7 @@ Here are some examples that show the data layout:
 }
 ```
 
-### Moves (`ironsworn-moves.db` and `starforged-moves.db`)
+### Moves ([source](https://github.com/ben/foundry-ironsworn/tree/main/json-packs/ironsworn-moves))
 
 * `data.Display.Title` is used in the move-sheet sidebar as the name of the move (you've discovered that you can also remap `name` to get the same effect)
 * `data.Text` is the full description of the move, shown when you expand it in the move sheet. Markdown is supported here.
@@ -141,7 +141,7 @@ Here are some examples that show the data layout:
 }
 ```
 
-### Oracles (`ironsworn-oracles.db` and `starforged-oracles.db`)
+### Oracles ([source](https://github.com/ben/foundry-ironsworn/tree/main/json-packs/ironsworn-oracles))
 
 * `name` is the display name in the oracle tree
 * `description` is shown in the expanded preview in the oracle tree
@@ -177,7 +177,7 @@ Here are some examples that show the data layout:
 }
 ```
 
-### Encounter/Foe (`foes.db` and `starforged-encounters.db`)
+### Encounter/Foe ([foes](https://github.com/ben/foundry-ironsworn/tree/main/json-packs/foes) and [encounters](https://github.com/ben/foundry-ironsworn/tree/main/json-packs/starforged-encounters))
 
 * `name` is shown in the compendium browser
 * `data.description` is the HTML of the body text of the foe
@@ -208,7 +208,7 @@ Here are some examples that show the data layout:
 }
 ```
 
-### Setting Truths (`starforged-truths.db`)
+### Setting Truths ([source](https://github.com/ben/foundry-ironsworn/tree/main/json-packs/starforged-truths))
 
 These are custom-type Journal Entry Pages with structured data.
 Look for pages of type `truth`, and look at the text therein:
